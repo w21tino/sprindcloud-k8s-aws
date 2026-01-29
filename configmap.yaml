@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-usuarios
+data:
+  port: "8001"
+  db_host: "mysql8:3306"
+  database: ms-usuarios
+  username: root
+  password: admin123
+  curso_url: "ms-cursos:8002"
+  application.yaml: |-
+    config.texto: Configurando ambiente por defecto
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-cursos
+data:
+  port: "8002"
+  db_host: "postgres14:5432"
+  database: ms-cursos
+  username: postgres
+  password: admin123
+  usuario_url: "ms-usuarios:8001"
+

@@ -1,0 +1,51 @@
+version: "3.9"
+services:
+
+  postgres14:
+    container_name: postgres14
+    image: postgres:14-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: ms-cursos
+    volumes:
+      - data-postgres:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - spring
+
+  ms-cursos:
+    container_name: ms-cursos
+    image: dockertrainingv0/cursos:v1
+    #build:
+    #  context: ./
+    #  dockerfile: ./ms-cursos/Dockerfile
+    ports:
+      - "8002:8002"
+    #env_file:
+    #  - ./ms-cursos/.env
+    environment:
+      PORT: 8002
+      DB_HOST: postgres14:5432
+      DB_DATABASE: ms-cursos
+      DB_USERNAME: postgres
+      DB_PASSWORD: admin123
+      #USUARIOS_URL: ms-usuarios:8001 --> cuando es en l mismo conenedor
+      USUARIOS_URL: ec2-3-89-55-26.compute-1.amazonaws.com:8001
+
+    networks:
+      - spring
+    depends_on:
+      - postgres14
+      - ms-usuarios
+    restart: always
+
+volumes:
+  data-postgres:
+    name: data-postgres
+
+networks:
+  spring:
+
+
